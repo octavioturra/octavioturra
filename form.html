@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário de Cadastro</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+  <script>
+      document.addEventListener('DOMContentLoaded', () => {
+          // Set max date for birth date to be exactly 18 years ago from today
+          const today = new Date();
+          const birthDateLimit = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+          const dateInput = document.getElementById('birth_date');
+          if (dateInput) {
+              dateInput.setAttribute('max', birthDateLimit.toISOString().split('T')[0]);
+          }
+      });
+  </script>
+</head>
+<body class="hero is-fullheight">
+  <div class="hero-body">
+      <div class="container">
+          <div class="columns is-centered">
+              <div class="column is-half">
+                  <div class="box">
+                      <h1 class="title has-text-centered">Cadastro</h1>
+                      <form hx-post="/data" hx-target="#response-message">
+                          <div class="field">
+                              <label class="label">Nome</label>
+                              <div class="control">
+                                  <input class="input" type="text" name="nome" placeholder="Digite seu nome completo" required>
+                              </div>
+                          </div>
+
+                          <div class="field">
+                              <label class="label">CPF</label>
+                              <div class="control">
+                                  <input class="input" type="text" name="cpf" 
+                                         placeholder="000.000.000-00" 
+                                         pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" 
+                                         title="Por favor, insira o CPF no formato 000.000.000-00" 
+                                         required>
+                              </div>
+                          </div>
+
+                          <div class="field">
+                              <label class="label">Data de Nascimento</label>
+                              <div class="control">
+                                  <input class="input" type="date" id="birth_date" name="birth_date" required>
+                              </div>
+                              <p class="help">Você deve ter pelo menos 18 anos.</p>
+                          </div>
+
+                          <div class="field is-grouped mt-5">
+                              <div class="control">
+                                  <button class="button is-primary is-fullwidth" type="submit">Enviar</button>
+                              </div>
+                          </div>
+                      </form>
+                      <div id="response-message" class="mt-4 has-text-centered"></div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</body>
+</html>
